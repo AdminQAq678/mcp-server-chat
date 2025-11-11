@@ -1,0 +1,16 @@
+services:
+  mcp-server-chart:
+    build:
+      context: .          # Dockerfile dir
+      dockerfile: Dockerfile
+    image: mcp-server-chart:stable
+    container_name: mcp-server-chart-1
+    environment:
+      - VIS_REQUEST_SERVER=http://43.134.100.74:8084/render  # Notice: You can use AntV's project GPT-Vis-SSR to deploy an HTTP service in a private environment, and then pass the URL address through env VIS_REQUEST_SERVER.
+      - SERVICE_ID=chart_tool_service_id_dhsjdh
+    command: ["node", "build/index.js", "--transport", "streamable", "--port", "8082", "--host", "0.0.0.0"]
+    ports:
+      - "8082:8082"
+# networks:
+#     - internal
+
