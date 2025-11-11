@@ -271,3 +271,8 @@ node build/index.js -t streamable
 ## 📄 License
 
 MIT@[AntV](https://github.com/antvis).
+
+
+# Dockerfile方式启动
+docker build -t mcp-chart-server:v1 .
+docker run -p 0.0.0.0:8082:1122 -d --name mydiy_mcp_chart_server --restart always mcp-chart-server:v1
