@@ -62,7 +62,7 @@ export function createAuthMiddleware(
 ) {
   return async (req: Request, res: Response, next: NextFunction) => {
     // 如果未启用验证，直接跳过
-    if (!config.enabled) {
+    if (!config.enabled || req.path === "/mcp") {
       return next();
     }
 
