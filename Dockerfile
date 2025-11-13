@@ -32,6 +32,6 @@ ENV VIS_REQUEST_SERVER=http://43.134.100.74:8084/render
 ENV X_API_KEY=chart_tool_api_key_jdskdhfks
 
 # If use docker-compose to execute this Dockerfile, this EXPOSE is a good choice.
-EXPOSE 8082
+EXPOSE 1122
 # Command will be provided by smithery.yaml
 CMD ["node", "build/index.js", "-t", "streamable", "-h", "0.0.0.0"]
